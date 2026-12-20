@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  backend:
+    image: ${IMAGE:?set IMAGE}
+    environment:
+      DATABASE_URL: postgresql://app:app@db:5432/app
+    ports:
+      - "127.0.0.1:5006:5001"
+    depends_on:
+      db:
+        condition: service_healthy

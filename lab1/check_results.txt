@@ -1,0 +1,36 @@
+HTTP -> HTTPS
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.25.5
+Date: Sun, 20 Dec 2026 11:54:22 GMT
+Content-Type: text/html
+Content-Length: 169
+Connection: keep-alive
+Location: https://localhost/
+
+Балансировка
+<p>Сервер: one</p><ul><li>Тестовая запись</li></ul>
+<p>Сервер: two</p><ul><li>Тестовая запись</li></ul>
+<p>Сервер: one</p><ul><li>Тестовая запись</li></ul>
+<p>Сервер: two</p><ul><li>Тестовая запись</li></ul>
+Остановите один backend и нажмите Enter
+После остановки backend
+<p>Сервер: two</p><ul><li>Тестовая запись</li></ul>
+HTTP 200
+Без пароля:
+HTTP 401
+С паролем:
+HTTP 200
+Alias:
+<h1>Документация</h1>
+Второй хост:
+Second site
+Неизвестный хост:
+HTTP 404
+Несуществующая страница:
+<h1>404</h1><p>Страница не найдена</p>
+
+HTTP 404
+Ограничение запросов:
+200 200 200 429 429 429 429 429 429 429 
+Прямой доступ к admin.html:
+HTTP 404

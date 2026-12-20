@@ -1,0 +1,13 @@
+name: Bad
+on: workflow_dispatch
+jobs:
+  bad:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab3
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --no-cache -t lab3-bad .
+      - run: IMAGE=lab3-bad docker compose -f compose.deploy.yaml up -d --wait
+      - run: curl -fsS http://127.0.0.1:5006/api/items

@@ -1,0 +1,6 @@
+FROM python:latest
+WORKDIR /app
+COPY . .
+RUN pip install Flask 'psycopg[binary]'
+EXPOSE 5001
+CMD ["python", "app.py"]

@@ -1,0 +1,2 @@
+FROM lab3:v1
+CMD ["python", "missing.py"]

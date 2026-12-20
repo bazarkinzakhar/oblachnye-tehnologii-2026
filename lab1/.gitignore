@@ -1,0 +1,4 @@
+certs/
+htpasswd
+.venv/
+__pycache__/
